@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "正性排除零次幂，单位元自身可取一次幂。",
+      "clause": "periodic",
+      "conclusion": "周期性在前件中使用，要推出的是全群局部有限。",
+      "definitions": "有正幂等于单位元等价于这个元素的阶有限。",
+      "dependencies": "群幂来自群实例，自然数的正性限制保障有限阶含义。",
+      "hypotheses": "各元素的消去指数可以不同，未添加统一指数上界。",
+      "nonvacuity": "克莱因四元群的每个元素取平方均为单位元。",
+      "quantifiers": "先任取群和元素，再为该元素寻找一个正整数幂。",
+      "scope_and_credit": "原题的周期性只涉及元素的阶，不能预先假定局部有限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集只生成平凡子群，其阶为一，满足结论。",
+      "clause": "finite",
+      "conclusion": "任意有限生成子群有限恰好表达环境群的局部有限性。",
+      "definitions": "对所有有限集取代数生成的子群，要求每个这样的子群有限。",
+      "dependencies": "Set.Finite 作用于生成集，Finite 则作用于闭包的底层类型。",
+      "hypotheses": "生成集只需要有限，无须与所给四阶子群交换。",
+      "nonvacuity": "有限的四元群内任何一组生成元都只生成有限子群。",
+      "quantifiers": "取环境群中任意一个有限子集，允许子集为空。",
+      "scope_and_credit": "Shlëpkin 所问的是局部有限性，未要求全群有限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无限类型的自然数基数为零，因此不会误满足四阶等式。",
+      "clause": "order",
+      "conclusion": "四阶限定提供子群见证的一部分，不限制整个群的基数。",
+      "definitions": "子群的阶指其底层类型元素个数，数值精确为四。",
+      "dependencies": "Lean 核对了 Nat.card_eq_zero_of_infinite 的类型及基数约束。",
+      "hypotheses": "数值等于四已经排除了无限子群，无须另设有限性假设。",
+      "nonvacuity": "二阶循环群与自身的直积有四个元素，可以作为见证。",
+      "quantifiers": "存在同一个子群同时满足基数、非循环与中心化子三个条件。",
+      "scope_and_credit": "Henriksson 的第二十章第九十五题构造排除四阶子群，不能用作反例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "循环四阶群也能自中心化，必须保留非循环限制。",
+      "clause": "noncyclic",
+      "conclusion": "四阶与非循环合起来支持双语标题所用的群名称。",
+      "definitions": "非循环四阶群的三个非单位元阶都为二，故为克莱因四元群。",
+      "dependencies": "Mathlib 的 IsCyclic 在该子群的诱导群结构上解释。",
+      "hypotheses": "这个限制属于子群本身，无需额外假定整个群是二群。",
+      "nonvacuity": "克莱因四元群中单元素至多生成两个元素，确实非循环。",
+      "quantifiers": "对所选的四阶子群排除存在一个生成整个子群的元素。",
+      "scope_and_credit": "原文明确要求非循环，因此仅有一个四阶元素的例子不够。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在阿贝尔群中该中心化子是全群，此时所取子群只能是全群。",
+      "clause": "centralizer",
+      "conclusion": "等式既保证子群内部交换，也排除任何外部元素与它整体交换。",
+      "definitions": "整个子群的中心化子等于各成员中心化子的交集。",
+      "dependencies": "实测 Subgroup.mem_centralizer_iff 逐个量化给定集合内的元素。",
+      "hypotheses": "集合强制转换保留全部元素，求中心化子的环境依然是全群。",
+      "nonvacuity": "取全群为克莱因四元群，最大子群的中心化子就是自身。",
+      "quantifiers": "对环境群中每个候选元素检查它与子群内所有元素的交换性。",
+      "scope_and_credit": "Shunkov 研究单个对合，公共中心化子有限不能直接给出该前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不存在四阶子群时存在前件为假，因此不提供否定命题的例子。",
+      "clause": "whole",
+      "conclusion": "原题完整蕴含式得到保留，不要求每个对合的中心化子都有限。",
+      "definitions": "末行将局部有限定义用于环境群，保留所有有限子集。",
+      "dependencies": "Lean 编译确认两个前件依次蕴含环境群的局部有限性。",
+      "hypotheses": "同一四阶子群满足全部限制，没有要求它正规或者为真子群。",
+      "nonvacuity": "四次对称群中取两个不交对换生成的子群，其公共中心化子即该子群。",
+      "quantifiers": "对任意群，若它周期且存在所述子群，就要求全群局部有限。",
+      "scope_and_credit": "问题属二〇〇二年第十五期，署名与第729段相符。二〇二六年是所引第五十二版的修订年份。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9853983de0bd6d0766a98f82b860615228ae376b810255286cd467d38088164",
+  "repository": "lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour",
+  "reviewer_operation": "site-review-UQqMkT7j0X5JM-oyKYFBDhC532KtX1sEj4BqQnw7Feo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两行题干后是署名。修订引文所列的第十五期标题可在第五十二版第652段定位，第一百题在第729段。周期群、非循环四阶子群、公共中心化子等于该子群与局部有限结论构成单一问题。",
+  "source_digest": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949",
+  "target_id": "proposition"
+}
