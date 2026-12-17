@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4b9646058dfe42a5ec115852b0363e02b081887cf88bbde22893c9b2def58261",
+      "source": {
+        "revision": "e02d3c8db66f7359d2f5394831faf041e58a42f0",
+        "path": "README.md",
+        "sha256": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949",
+        "authors": [
+          "A. K. Shlëpkin"
+        ],
+        "locator": "ConjectureBench, kourovka-main-15-100, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "A. K. Shlëpkin posed Problem 15.100 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a periodic group. Suppose it contains a noncyclic subgroup $H$ of order four with $C_G(H)=H$. Must $G$ be locally finite?",
+          "title": "Does a self-centralizing Klein four subgroup force local finiteness in a periodic group?",
+          "value": "If two distinct commuting involutions have common centralizer equal to the subgroup they generate, must every finite subset of the periodic group generate a finite subgroup?"
+        },
+        "zh": {
+          "statement": "设 $G$ 为周期群。若 $G$ 含有非循环四阶子群 $H$，且 $C_G(H)=H$，则 $G$ 是否必为局部有限群？",
+          "title": "周期群含有自中心化的克莱因四元子群，是否必局部有限？",
+          "value": "若周期群中两个不同且彼此交换的对合的共同中心化子恰好是它们生成的四元子群，是否每个有限子集都生成有限子群？"
+        }
+      }
+    }
+  }
 }
