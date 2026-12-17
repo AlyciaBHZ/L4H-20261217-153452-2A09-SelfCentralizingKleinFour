@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "periodic group",
+      "id": "periodic",
+      "lean_fragment": "∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "locally finite",
+      "id": "finite",
+      "lean_fragment": "∀ S : Set G, S.Finite → Finite (Subgroup.closure S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subgroup of order 4",
+      "id": "order",
+      "lean_fragment": "Nat.card H = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "non-cyclic",
+      "id": "noncyclic",
+      "lean_fragment": "¬ IsCyclic H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "coincides with its centralizer",
+      "id": "centralizer",
+      "lean_fragment": "Subgroup.centralizer (H : Set G) = H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "periodic group locally finite",
+      "id": "whole",
+      "lean_fragment": "locallyFiniteGroup G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e02d3c8db66f7359d2f5394831faf041e58a42f0",
+  "reading": {
+    "en": {
+      "contribution": "If two distinct commuting involutions have common centralizer equal to the subgroup they generate, must every finite subset of the periodic group generate a finite subgroup?",
+      "credit": "A. K. Shlëpkin posed Problem 15.100 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer.",
+      "motivation": "What can the elements commuting with an entire Klein four subgroup tell us about finite subsets of the ambient group?",
+      "statement": "Let $G$ be a periodic group. Suppose it contains a noncyclic subgroup $H$ of order four with $C_G(H)=H$. Must $G$ be locally finite?",
+      "title": "Does a self-centralizing Klein four subgroup force local finiteness in a periodic group?"
+    },
+    "zh": {
+      "contribution": "若周期群中两个不同且彼此交换的对合的共同中心化子恰好是它们生成的四元子群，是否每个有限子集都生成有限子群？",
+      "credit": "A. K. Shlëpkin 在《考罗夫卡笔记》中提出第 15.100 题。单题记录由 Bespoke Labs 的 ConjectureBench 提供。Shunkov 研究了对合的中心化子有限的情形。",
+      "motivation": "只看与某个克莱因四元子群的全体元素都交换的元素，能否判断全群的局部有限性？",
+      "statement": "设 $G$ 为周期群。若 $G$ 含有非循环四阶子群 $H$，且 $C_G(H)=H$，则 $G$ 是否必为局部有限群？",
+      "title": "周期群含有自中心化的克莱因四元子群，是否必局部有限？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour",
+  "review_scope": {
+    "boundary_cases": "H may be all of G. Equality concerns the centralizer of the whole subgroup. The normalizer and the centralizers of individual elements may be larger.",
+    "correspondence": {
+      "conclusion": "Every finite subset of G generates a finite subgroup.",
+      "correspondence": "The existential quantifier binds the same H in all three conditions. Coercing H to a set makes centralization pointwise. The final local finiteness condition applies to G.",
+      "definitions": "The positive exponent can vary with the element. A finite subset generates its algebraic subgroup closure. Nat.card takes value zero on an infinite type, so a specified positive value enforces finiteness.",
+      "hypotheses": "Every element has finite order. A group is locally finite if each finite subset generates a finite subgroup. The centralizer consists of all elements of $G$ commuting with every member of $H$.",
+      "reviewer": "site-review-UQqMkT7j0X5JM-oyKYFBDhC532KtX1sEj4BqQnw7Feo",
+      "scope": "The subgroup must have exactly four elements, be noncyclic and equal its centralizer.",
+      "source_statement": "Is a periodic group locally finite if it has a non-cyclic subgroup of order 4\nthat coincides with its centralizer?"
+    },
+    "dependencies": "Mathlib Subgroup.centralizer, Subgroup.closure, Set.Finite, Finite, Nat.card and IsCyclic.",
+    "domains": "Abstract groups of arbitrary cardinality. Subgroup closure means generation by group operations.",
+    "nonvacuity": "The Klein four group satisfies the hypotheses with H equal to the whole group. In the alternating group on four letters the identity and the three double transpositions form a proper example.",
+    "preparer": "site-publication-e02d3c8db66f7359d2f5394831faf041e58a42f0",
+    "reviewer": "site-review-UQqMkT7j0X5JM-oyKYFBDhC532KtX1sEj4BqQnw7Feo",
+    "source_sha256": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949",
+    "target_digest": "4b9646058dfe42a5ec115852b0363e02b081887cf88bbde22893c9b2def58261"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. K. Shlëpkin"
+    ],
+    "locator": "ConjectureBench, kourovka-main-15-100, statement.text, lines 1 and 2 before the signature",
+    "path": "README.md",
+    "prior_credit": "A. K. Shlëpkin posed Problem 15.100 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer.",
+    "revision": "e02d3c8db66f7359d2f5394831faf041e58a42f0",
+    "sha256": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949"
+  },
+  "source_digest": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949",
+  "sources": {
+    "README.md": {
+      "sha256": "c6664bd68d1cbee577d198f96a52ca10a05b6ce70eca938258264abdd42ca949"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic\nimport Mathlib.GroupTheory.Subgroup.Centralizer\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef locallyFiniteGroup (G : Type*) [Group G] : Prop :=\n  ∀ S : Set G, S.Finite → Finite (Subgroup.closure S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G], (∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) →\n    (∃ H : Subgroup G, Nat.card H = 4 ∧ ¬ IsCyclic H ∧\n      Subgroup.centralizer (H : Set G) = H) →\n    locallyFiniteGroup G",
+    "state": "preparing",
+    "target_digest": "4b9646058dfe42a5ec115852b0363e02b081887cf88bbde22893c9b2def58261"
+  },
+  "target_id": "proposition"
+}
